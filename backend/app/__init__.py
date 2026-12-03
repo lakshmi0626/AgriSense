@@ -1,0 +1,1 @@
+"""AgriSense FastAPI backend package."""

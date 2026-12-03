@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agrisense}
+      POSTGRES_USER: ${POSTGRES_USER:-agrisense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_locally}
+    ports: ["5432:5432"]
+    volumes: ["agrisense_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-agrisense} -d ${POSTGRES_DB:-agrisense}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  ai-service:
+    build: ./ai-service
+    ports: ["8000:8000"]
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-agrisense}:${POSTGRES_PASSWORD:-change_me_locally}@postgres:5432/${POSTGRES_DB:-agrisense}
+      JWT_SECRET: ${JWT_SECRET:-replace_with_a_long_random_secret_at_least_32_chars}
+      AI_SERVICE_URL: http://ai-service:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      WEATHER_API_KEY: ${WEATHER_API_KEY:-}
+    ports: ["8080:8080"]
+    volumes: ["agrisense_uploads:/app/uploads"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080/api/v1}
+        VITE_AI_BASE_URL: ${VITE_AI_BASE_URL:-http://localhost:8000}
+    ports: ["5173:80"]
+    depends_on: [backend, ai-service]
+volumes:
+  agrisense_data:
+  agrisense_uploads:

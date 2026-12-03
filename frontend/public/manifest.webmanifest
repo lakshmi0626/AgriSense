@@ -1,0 +1,18 @@
+{
+  "name": "AgriSense — AI Crop Doctor & Farm Assistant",
+  "short_name": "AgriSense",
+  "description": "Mobile-first Telugu & English AI crop disease detection, AgriBot voice assistant, weather, and verified expert consultation.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1b6b3a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

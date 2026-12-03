@@ -1,0 +1,24 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: agrisense-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/agrisense}
+    username: ${SPRING_DATASOURCE_USERNAME:agrisense}
+    password: ${SPRING_DATASOURCE_PASSWORD:change_me_locally}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+ai:
+  service-url: ${AI_SERVICE_URL:http://localhost:8000}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
