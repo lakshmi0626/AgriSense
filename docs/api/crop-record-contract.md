@@ -1,0 +1,1 @@
+docs: document crop record API expectations
