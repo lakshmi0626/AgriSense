@@ -1,0 +1,1 @@
+docs: document authentication API contract
