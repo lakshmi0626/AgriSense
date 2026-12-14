@@ -26,7 +26,7 @@ class RecommendationRequest(BaseModel):
 
 class PredictionCandidate(BaseModel):
     label: str
-    confidence: float
+    confidence: float = Field(ge=0, le=1)
 
 
 class ImageQualityMetrics(BaseModel):
@@ -42,7 +42,7 @@ class DiseaseDetectionResponse(BaseModel):
     crop_type: str
     predicted_disease: str
     predicted_disease_te: str
-    confidence: float
+    confidence: float = Field(ge=0, le=1)
     is_uncertain: bool
     uncertainty_reason: str | None = None
     severity: str
@@ -64,5 +64,5 @@ class DiseaseDetectionResponse(BaseModel):
 class ImageAnalysisResponse(BaseModel):
     status: str
     label: str | None
-    confidence: float | None
+    confidence: float | None = Field(default=None, ge=0, le=1)
     disclaimer: str
