@@ -1,0 +1,1 @@
+docs: define bilingual language acceptance criteria
