@@ -1,0 +1,1 @@
+docs: define PWA offline behavior
