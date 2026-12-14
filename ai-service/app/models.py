@@ -30,11 +30,11 @@ class PredictionCandidate(BaseModel):
 
 
 class ImageQualityMetrics(BaseModel):
-    width: int
-    height: int
-    blur_score: float
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+    blur_score: float = Field(ge=0)
     is_blurry: bool
-    leaf_color_ratio: float
+    leaf_color_ratio: float = Field(ge=0, le=1)
 
 
 class DiseaseDetectionResponse(BaseModel):
